@@ -88,12 +88,29 @@ If you insist, use Perl.
 
 ## Installation
 
-Requires Python 3.10 or later. No dependencies.
+Requires Python 3.10 or later. No runtime dependencies.
+
+Install from PyPI:
+
+```sh
+python3 -m pip install python-minus-colon
+```
+
+Run a PMC file with the installed command:
+
+```sh
+pmc hello.pmc
+pmc --strict factorial.pmc
+```
+
+The example files are available in the GitHub repository. To work with the source code, examples, and tests:
 
 ```sh
 git clone https://github.com/takaakik/python-minus-colon.git
 cd python-minus-colon
 ```
+
+You can also invoke the installed module as `python3 -m pmc hello.pmc`, or run the examples from a source checkout as shown below.
 
 ## Usage
 

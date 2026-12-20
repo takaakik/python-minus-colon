@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-minus-colon"
+version = "0.2.0"
+description = "Because indentation is enough."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["python", "syntax", "preprocessor", "transpiler"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/takaakik/python-minus-colon"
+Issues = "https://github.com/takaakik/python-minus-colon/issues"
+
+[project.scripts]
+pmc = "pmc:main"
+
+[tool.setuptools]
+py-modules = ["pmc"]
