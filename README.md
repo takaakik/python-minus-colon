@@ -81,19 +81,29 @@ cd python-minus-colon
 
 ## Usage
 
-Run a PMC source file.
+Run the traditional Hello, world! example.
 
-```sh
+```bash
 python3 pmc.py hello.pmc
-# 120
 ```
 
-Print the translated Python source.
+Output:
 
-```sh
-python3 pmc.py -c hello.pmc
+```text
+Hello, world!
 ```
 
+For a more elaborate example, run the recursive factorial program.
+
+```bash
+python3 pmc.py factorial.pmc
+```
+
+Output:
+
+```text
+120
+```
 Run the tests.
 
 ```sh
