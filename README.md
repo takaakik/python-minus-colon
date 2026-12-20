@@ -2,6 +2,8 @@
 
 **Keep the indentation. Kill the colon.**
 
+[![Tests](https://github.com/takaakik/python-minus-colon/actions/workflows/test.yml/badge.svg)](https://github.com/takaakik/python-minus-colon/actions/workflows/test.yml)
+
 An experimental Python dialect that makes redundant block delimiters optional.
 
 Indentation is enough.
