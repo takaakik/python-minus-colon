@@ -2,7 +2,7 @@
 
 **Keep the indentation. Kill the colon.**
 
-An experimental Python dialect that removes redundant block delimiters.
+An experimental Python dialect that makes redundant block delimiters optional.
 
 Indentation is enough.
 
@@ -39,14 +39,14 @@ if condition:
 
 When a block begins on a new line, its indentation expresses the structural relationship between the header and the body. The trailing colon is redundant for this form of statement.
 
-Python Minus Colon removes that delimiter.
+Python Minus Colon lets you omit that delimiter.
 
 ```python
 if condition
     do_something()
 ```
 
-By requiring compound statements to have an indented body on a new line, PMC aims to eliminate the need for a trailing colon as a block delimiter.
+When a compound statement has an indented body on a new line, PMC does not require a trailing colon as a block delimiter.
 
 This is not a rejection of the colon itself. Colons in dictionaries, slices, type annotations, and lambda expressions remain valid.
 
@@ -54,9 +54,23 @@ For source-code generators that already track indentation, PMC removes the need 
 
 The objective is not to eliminate punctuation, but to eliminate unnecessary punctuation.
 
+**Colons are permitted, but not required.**
+
+PMC extends Python rather than restricting it. Existing Python code remains valid in the default mode, and colon-bearing and colon-free block headers may coexist in the same file.
+
+```python
+def factorial(n):
+    if n <= 1
+        return 1
+    else:
+        return n * factorial(n - 1)
+```
+
+For purists, strict mode is available.
+
 ## Official Position on One-Liners
 
-Single-line compound statements are outside the intended PMC syntax.
+Single-line compound statements are discouraged in PMC and forbidden in strict mode. They remain valid in the default mode for Python compatibility.
 
 ```python
 if condition: do_something()
@@ -104,6 +118,32 @@ Output:
 ```text
 120
 ```
+
+### Compatibility and strict mode
+
+The default mode accepts ordinary Python, including block-header colons, inline suites, and semicolons. Valid Python source is returned unchanged. You can run an existing Python file directly:
+
+```sh
+python3 pmc.py existing.py
+```
+
+To enforce PMC's preferred syntax, use strict mode:
+
+```sh
+python3 pmc.py --strict hello.pmc
+```
+
+Strict mode rejects block-header colons, inline suites, and semicolons used as statement separators. Colons in dictionaries, slices, type annotations, lambda expressions, and strings remain valid.
+
+Print the translated Python source without executing it:
+
+```sh
+python3 pmc.py -c factorial.pmc
+python3 pmc.py --strict -c factorial.pmc
+```
+
+### Tests
+
 Run the tests.
 
 ```sh
@@ -112,11 +152,11 @@ python3 -m unittest
 
 ## Rules and Limitations
 
-- Block-header colons may be omitted before an indented suite.
-- Dictionary, slice, lambda and annotation colons remain unchanged.
-- Semicolon tokens are rejected.
-- This is a tokenizer-based prototype, not a new Python parser.
-- Ordinary colon-bearing headers, including inline suites, are currently accepted by the prototype. Strict enforcement of the intended block syntax is planned.
+- In both modes, block-header colons may be omitted before an indented suite.
+- The default mode preserves valid Python source, including existing block-header colons, inline suites, and semicolons.
+- Strict mode (`--strict`) rejects block-header colons, inline suites, and semicolon tokens.
+- Other uses of colons, such as dictionaries, slices, lambdas, type annotations, and strings, remain unchanged in both modes.
+- This is a tokenizer-based preprocessor, not a new Python parser. Supported Python syntax depends on the installed Python version.
 - Imports use ordinary Python. PMC module imports are not implemented.
 - Do not run untrusted PMC files. They execute as ordinary Python code.
 
